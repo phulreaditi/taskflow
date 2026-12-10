@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-name">TaskFlow</h1>
+
+    <form class="task-form" id="task-form">
+      <label class="visually-hidden" for="task-title">Task title</label>
+      <input class="task-input" id="task-title" type="text" placeholder="What needs doing?" autocomplete="off">
+
+      <label class="visually-hidden" for="task-priority">Priority</label>
+      <select class="task-select" id="task-priority">
+        <option value="low">Low priority</option>
+        <option value="medium" selected>Medium priority</option>
+        <option value="high">High priority</option>
+      </select>
+
+      <button class="add-button" type="submit">Add task</button>
+    </form>
+  </header>
+
+  <main class="board">
+    <section class="column" data-status="todo" aria-labelledby="todo-heading">
+      <h2 class="column-heading" id="todo-heading">To Do <span class="count">3</span></h2>
+      <ul class="task-list">
+        <li class="task-card">
+          <h3 class="task-title">Finish Week 1 task</h3>
+          <div class="task-meta">
+            <span class="priority priority-medium">Medium</span>
+            <time class="due-date" datetime="2026-12-14">Due Dec 14</time>
+          </div>
+        </li>
+        <li class="task-card">
+          <h3 class="task-title">Plan sprint goals</h3>
+          <div class="task-meta">
+            <span class="priority priority-high">High</span>
+            <time class="due-date" datetime="2026-12-11">Due Dec 11</time>
+          </div>
+        </li>
+        <li class="task-card">
+          <h3 class="task-title">Pick a colour palette</h3>
+          <div class="task-meta">
+            <span class="priority priority-low">Low</span>
+            <time class="due-date" datetime="2026-12-18">Due Dec 18</time>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="column" data-status="doing" aria-labelledby="doing-heading">
+      <h2 class="column-heading" id="doing-heading">In Progress <span class="count">2</span></h2>
+      <ul class="task-list">
+        <li class="task-card">
+          <h3 class="task-title">Build the board layout</h3>
+          <div class="task-meta">
+            <span class="priority priority-high">High</span>
+            <time class="due-date" datetime="2026-12-10">Due Dec 10</time>
+          </div>
+        </li>
+        <li class="task-card">
+          <h3 class="task-title">Style priority labels</h3>
+          <div class="task-meta">
+            <span class="priority priority-medium">Medium</span>
+            <time class="due-date" datetime="2026-12-12">Due Dec 12</time>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="column" data-status="done" aria-labelledby="done-heading">
+      <h2 class="column-heading" id="done-heading">Done <span class="count">1</span></h2>
+      <ul class="task-list">
+        <li class="task-card">
+          <h3 class="task-title">Set up Git repository</h3>
+          <div class="task-meta">
+            <span class="priority priority-low">Low</span>
+            <time class="due-date" datetime="2026-12-08">Due Dec 8</time>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
