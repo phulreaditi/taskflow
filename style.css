@@ -204,3 +204,28 @@ body {
   .task-form { width: 100%; }
   .task-input { flex: 1 1 100%; width: 100%; }
 }
+
+/* Task action buttons */
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.task-actions button {
+    padding: 6px 12px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.task-actions button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.task-actions button:hover:not(:disabled) {
+    opacity: 0.75;
+}
