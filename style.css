@@ -229,3 +229,32 @@ body {
 .task-actions button:hover:not(:disabled) {
     opacity: 0.75;
 }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 1200px;
+  margin: 1.5rem auto 0;
+  padding: 0 2rem;
+}
+
+.import-button {
+  font: inherit;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.import-button:disabled { opacity: 0.6; cursor: wait; }
+
+.status-message { margin: 0; color: var(--muted); }
+.status-message.error { color: var(--high); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .toolbar { padding: 0 1rem; }
+}
