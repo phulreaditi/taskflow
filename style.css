@@ -97,9 +97,46 @@ body {
 
 .add-button:hover { filter: brightness(1.1); }
 
+/* Toolbar: search, import, messages */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 1200px;
+  margin: 1.5rem auto 0;
+  padding: 0 2rem;
+}
+
+.import-button {
+  font: inherit;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.import-button:disabled { opacity: 0.6; cursor: wait; }
+
+.status-message { margin: 0; color: var(--muted); }
+.status-message.error { color: var(--high); font-weight: 600; }
+
+.board-hint {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Clear keyboard focus on every control */
 .task-input:focus-visible,
 .task-select:focus-visible,
-.add-button:focus-visible {
+.add-button:focus-visible,
+.import-button:focus-visible,
+.task-actions button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
@@ -120,10 +157,18 @@ body {
   background: #e2e7f0;
   border-top: 4px solid var(--status-todo);
   border-radius: var(--radius);
+  transition: background 0.15s ease;
 }
 
 .column[data-status="doing"] { border-top-color: var(--status-doing); }
 .column[data-status="done"] { border-top-color: var(--status-done); }
+
+/* Highlight the column a card is being dragged over */
+.column.drag-over {
+  background: #cfe7e3;
+  outline: 3px dashed var(--accent);
+  outline-offset: -3px;
+}
 
 .column-heading {
   display: flex;
@@ -161,12 +206,19 @@ body {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  cursor: grab;
+}
+
+.task-card.dragging {
+  opacity: 0.45;
+  cursor: grabbing;
 }
 
 .task-title {
   margin: 0 0 0.6rem;
   font-size: 1rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .task-meta {
@@ -174,11 +226,6 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-}
-
-.due-date {
-  font-size: 0.875rem;
-  color: var(--muted);
 }
 
 /* Priority labels */
@@ -193,68 +240,47 @@ body {
 .priority-medium { background: var(--medium-bg); color: var(--medium); }
 .priority-low { background: var(--low-bg); color: var(--low); }
 
-/* Stretch goal: stack columns on narrow screens */
+/* Task action buttons */
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.task-actions button {
+  min-height: 2.25rem;
+  padding: 6px 12px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #f1f3f7;
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.task-actions button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.task-actions button:hover:not(:disabled) {
+  opacity: 0.75;
+}
+
+/* Tablets and phones: stack the columns */
 @media (max-width: 700px) {
   .app-header { padding: 1rem; }
+
+  .task-form { width: 100%; }
+  .task-input { flex: 1 1 100%; width: 100%; }
+
+  .toolbar { padding: 0 1rem; }
+
   .board {
     grid-template-columns: 1fr;
     padding: 1rem;
   }
+
   .column { min-height: 8rem; }
-  .task-form { width: 100%; }
-  .task-input { flex: 1 1 100%; width: 100%; }
-}
-
-/* Task action buttons */
-
-.task-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-}
-
-.task-actions button {
-    padding: 6px 12px;
-    border: 1px solid #444;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.task-actions button:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-}
-
-.task-actions button:hover:not(:disabled) {
-    opacity: 0.75;
-}
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  max-width: 1200px;
-  margin: 1.5rem auto 0;
-  padding: 0 2rem;
-}
-
-.import-button {
-  font: inherit;
-  padding: 0.55rem 0.85rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--accent);
-  background: var(--surface);
-  color: var(--accent);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.import-button:disabled { opacity: 0.6; cursor: wait; }
-
-.status-message { margin: 0; color: var(--muted); }
-.status-message.error { color: var(--high); font-weight: 600; }
-
-@media (max-width: 700px) {
-  .toolbar { padding: 0 1rem; }
 }
